@@ -1,0 +1,40 @@
+@using CleanBlazor.Shared
+<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="">Clean Blazor Menu</a>
+    </div>
+</div>
+
+<div class="px-3 py-3">
+    <UserSwitcher />
+</div>
+
+<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+
+<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+    <nav class="nav flex-column">
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                <i class="bi bi-house-door-fill me-2" aria-hidden="true"></i> Home
+            </NavLink>
+        </div>
+
+                    <AuthorizeView>
+                        <div class="nav-item px-3">
+                            <NavLink class="nav-link" href="todos" Match="NavLinkMatch.All">
+                                <i class="bi bi-list-task me-2" aria-hidden="true"></i> Todos
+                            </NavLink>
+                        </div>
+                    </AuthorizeView>
+
+                    <AuthorizeView Roles="@AppRoles.AdminUser">
+                        <div class="nav-item px-3">
+                            <NavLink class="nav-link" href="todos/new">
+                                <i class="bi bi-plus-square-fill me-2" aria-hidden="true"></i> New Todo
+                            </NavLink>
+                        </div>
+                    </AuthorizeView>
+    </nav>
+</div>
+
+

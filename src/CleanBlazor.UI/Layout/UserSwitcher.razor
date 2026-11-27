@@ -1,0 +1,18 @@
+@using CleanBlazor.UI.Components
+@using CleanBlazor.UI.ViewModels
+@inherits MvvmComponentBase<UserSwitcherViewModel, UserSwitcherState>
+
+<label class="form-label small text-white-50 mb-1" for="user-switcher">Signed in as</label>
+<select id="user-switcher" class="form-select form-select-sm" value="@ViewModel.SelectedUserName"
+        disabled="@ViewModel.IsLoading" @onchange="SwitchAsync">
+    <option value="">Signed out</option>
+    @foreach (var user in ViewModel.Users)
+    {
+        <option value="@user.Name">@user.Name</option>
+    }
+</select>
+
+@if (ViewModel.ErrorMessage is { } error)
+{
+    <div class="small text-warning mt-1">@error</div>
+}

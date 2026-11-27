@@ -1,0 +1,48 @@
+@page "/todos/new"
+@attribute [Authorize(Roles = AppRoles.AdminUser)]
+@using Microsoft.AspNetCore.Authorization
+@using CleanBlazor.Shared
+@using Microsoft.AspNetCore.Components.Forms
+@using CleanBlazor.UI.Components
+@using CleanBlazor.UI.ViewModels
+@inherits MvvmComponentBase<NewTodoViewModel, NewTodoState>
+
+<PageTitle>New Todo</PageTitle>
+
+<h1>New Todo</h1>
+
+@if (ViewModel.IsLoading)
+{
+    <p>Loading…</p>
+}
+else
+{
+    <EditForm Model="ViewModel.Model" OnValidSubmit="SaveAsync">
+        <DataAnnotationsValidator />
+
+        <div class="mb-3">
+            <label class="form-label" for="title">Title</label>
+            <InputText id="title" class="form-control" @bind-Value="ViewModel.Model.Title" />
+            <ValidationMessage For="() => ViewModel.Model.Title" class="text-danger" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="category">Category</label>
+            <InputSelect id="category" class="form-select" @bind-Value="ViewModel.Model.CategoryId">
+                @foreach (var category in ViewModel.Categories)
+                {
+                    <option value="@category.Id">@category.Name</option>
+                }
+            </InputSelect>
+            <ValidationMessage For="() => ViewModel.Model.CategoryId" class="text-danger" />
+        </div>
+
+        @if (ViewModel.ErrorMessage is { } error)
+        {
+            <div class="alert alert-danger">@error</div>
+        }
+
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a class="btn btn-secondary ms-2" href="todos">Cancel</a>
+    </EditForm>
+}

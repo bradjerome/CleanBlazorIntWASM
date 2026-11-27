@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Serilog.AspNetCore" Version="11.0.0" />
+    <ProjectReference Include="..\CleanBlazor.Web.Client\CleanBlazor.Web.Client.csproj" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CleanBlazor.Infrastructure\CleanBlazor.Infrastructure.csproj" />
+    <ProjectReference Include="..\CleanBlazor.UI\CleanBlazor.UI.csproj" />
+    <ProjectReference Include="..\CleanBlazor.Application\CleanBlazor.Application.csproj" />
+  </ItemGroup>
+
+</Project>

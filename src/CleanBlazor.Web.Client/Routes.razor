@@ -1,0 +1,11 @@
+<Router AppAssembly="typeof(Program).Assembly" AdditionalAssemblies="new[] { typeof(CleanBlazor.UI.ServiceCollectionExtensions).Assembly }" NotFoundPage="typeof(CleanBlazor.UI.Pages.NotFound)">
+    <Found Context="routeData">
+        <AuthorizeRouteView RouteData="routeData" DefaultLayout="typeof(CleanBlazor.UI.Layout.MainLayout)">
+            <NotAuthorized>
+                <CleanBlazor.UI.Pages.AccessDenied />
+            </NotAuthorized>
+        </AuthorizeRouteView>
+        <FocusOnNavigate RouteData="routeData" Selector="h1" />
+    </Found>
+</Router>
+

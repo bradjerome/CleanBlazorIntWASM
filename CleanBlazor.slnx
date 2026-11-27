@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CleanBlazor.Application/CleanBlazor.Application.csproj" />
+    <Project Path="src/CleanBlazor.Domain/CleanBlazor.Domain.csproj" />
+    <Project Path="src/CleanBlazor.Infrastructure/CleanBlazor.Infrastructure.csproj" />
+    <Project Path="src/CleanBlazor.Shared/CleanBlazor.Shared.csproj" />
+    <Project Path="src/CleanBlazor.UI/CleanBlazor.UI.csproj" />
+    <Project Path="src/CleanBlazor.Web.Client/CleanBlazor.Web.Client.csproj" />
+    <Project Path="src/CleanBlazor.Web/CleanBlazor.Web.csproj" />
+  </Folder>
+</Solution>

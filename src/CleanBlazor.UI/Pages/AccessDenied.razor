@@ -1,0 +1,16 @@
+@page "/access-denied"
+
+<PageTitle>Access denied</PageTitle>
+
+<h1>Access denied</h1>
+
+<AuthorizeView>
+    <Authorized>
+        <p>Sorry, your account (<strong>@context.User.Identity?.Name</strong>) does not have permission to view this page.</p>
+        <p>Use the selector at the top of the side nav to sign in as someone else.</p>
+    </Authorized>
+    <NotAuthorized>
+        <p>You need to sign in to view this page.</p>
+        <p>Use the selector at the top of the side nav to sign in.</p>
+    </NotAuthorized>
+</AuthorizeView>

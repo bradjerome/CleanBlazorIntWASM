@@ -1,0 +1,35 @@
+@page "/todos"
+@attribute [Authorize]
+@using Microsoft.AspNetCore.Authorization
+@using CleanBlazor.UI.Components
+@using CleanBlazor.UI.ViewModels
+@inherits MvvmComponentBase<TodosViewModel, TodosState>
+
+<PageTitle>Todos</PageTitle>
+
+<h1>Todos</h1>
+
+@if (ViewModel.ErrorMessage is { } error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+
+@if (ViewModel.IsLoading)
+{
+    <p>Loading…</p>
+}
+else
+{
+    <p>@ViewModel.CompletedCount of @ViewModel.Items.Count done</p>
+    <ul class="list-group">
+        @foreach (var item in ViewModel.Items)
+        {
+            <li class="list-group-item d-flex align-items-center" @key="item.Id">
+                <input type="checkbox" class="form-check-input me-2" checked="@item.IsCompleted"
+                       @onchange="() => ViewModel.ToggleAsync(item.Id)" />
+                <span class="@(item.IsCompleted ? "text-decoration-line-through text-muted" : null)">@item.Title</span>
+                <span class="badge bg-secondary ms-auto">@item.CategoryName</span>
+            </li>
+        }
+    </ul>
+}

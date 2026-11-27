@@ -1,0 +1,46 @@
+@page "/"
+
+<PageTitle>Home</PageTitle>
+
+<h1>Clean Blazor Template</h1>
+
+<p class="lead">
+    A small to-do list app that doubles as a learning project and a starting template for new Blazor applications.
+</p>
+
+<h2 class="h4 mt-4">What it does</h2>
+<p>
+    Todo items are grouped into categories (Home, Work and Learning). You can view the list, tick items off as
+    they are completed, and add new ones.
+</p>
+
+<h2 class="h4 mt-4">How to use it</h2>
+<ol>
+    <li>
+        Use the <strong>Signed in as</strong> selector at the top of the side menu to sign in. This is a mock sign-in
+        for demonstration, so there are no passwords.
+    </li>
+    <li>
+        <strong>Average Joe</strong> can view the todo list and mark items as done.
+    </li>
+    <li>
+        <strong>Admin User</strong> can do the same and can also create new todo items.
+    </li>
+    <li>Choose <strong>Signed out</strong> at any time to return to this page with nothing else available.</li>
+</ol>
+
+<h2 class="h4 mt-4">What it demonstrates</h2>
+<ul>
+    <li>Clean Architecture: Domain, Application, Infrastructure, Shared and UI layers with dependencies pointing inward.</li>
+    <li>Blazor Web App with interactive WebAssembly and prerendering.</li>
+    <li>Lightweight MVVM: pages bind to ViewModels that hold the logic.</li>
+    <li>Dual interface pattern: one interface is implemented directly on the server and by an HTTP client that Refit generates from that same interface in the browser.</li>
+    <li>Entity Framework Core with a SQLite database that is seeded on first run.</li>
+    <li>Mock authentication and role-based authorization, global error handling and logging.</li>
+</ul>
+
+<AuthorizeView>
+    <NotAuthorized>
+        <div class="alert alert-info mt-4">Sign in using the selector at the top of the side menu to get started.</div>
+    </NotAuthorized>
+</AuthorizeView>
